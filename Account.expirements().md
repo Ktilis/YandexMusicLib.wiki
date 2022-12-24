@@ -19,7 +19,7 @@
 ```
 import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
 import org.ktilis.yandexmusiclib.Account;
-import org.ktilis.yandexmusiclib.Token
+import org.ktilis.yandexmusiclib.Token;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 
@@ -40,7 +40,7 @@ public class Program {
 ```
 import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
 import org.ktilis.yandexmusiclib.Account;
-import org.ktilis.yandexmusiclib.Token
+import org.ktilis.yandexmusiclib.Token;
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 
