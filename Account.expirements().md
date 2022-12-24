@@ -1,4 +1,4 @@
-**This method shows whether your account is involved in Yandex experiments Authorization is required**
+**This method shows whether your account is involved in Yandex experiments. Authorization is required.**
 
 ## Throws
 * IOException
