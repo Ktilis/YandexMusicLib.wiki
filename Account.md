@@ -193,11 +193,18 @@ public class Program {
 }
 ```
 
-## Account.settingsChange(String data)
+## Account.settingsChange(org.json.JSONObject data)
 **Changes the settings of the account. Send data in json format. Need authorization.**
 
 ### Arguments
-* **String data** - Settings data in json
+* **org.json.JSONObject data** - Settings data in json
+
+
+### Throws
+* IOException
+* InterruptedException
+* ExecutionException
+* NoTokenFoundException
 
 ### Returns
 <details><summary>Class org.json.JSONObject</summary>
@@ -273,6 +280,12 @@ public class Program {
 ## Account.showSettings()
 **Gives you account settings.**
 
+### Throws
+* IOException
+* InterruptedException
+* ExecutionException
+* NoTokenFoundException
+
 ### Returns
 <details><summary>Class org.json.JSONObject</summary>
 <pre>
@@ -337,6 +350,125 @@ public class Program {
         Token.setToken("your_token");
         try {
             System.out.println(Account.showSettings().get());
+        } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
+## Account.showInformAccount()
+**Gets all information of account.**
+
+### Throws
+* IOException
+* InterruptedException
+* ExecutionException
+* NoTokenFoundException
+
+### Returns
+<details><summary>Class org.json.JSONObject</summary>
+<pre>
+{
+  "result":{
+    "subeditorLevel":0,
+    "permissions":{
+      "default":[
+        "landing-play",
+        "feed-play",
+        "radio-play",
+        "mix-play",
+        "play-radio-full-tracks"
+    ],
+    "values":[
+      "landing-play",
+      "feed-play",
+      "radio-play",
+      "mix-play",
+      "play-radio-full-tracks"
+    ],
+    "until":"2022-01-01T00:00:00+00:00"
+    },
+    "defaultEmail":"example@yandex.ru",
+    "subscription":{
+      "hadAnySubscription":false,
+      "canStartTrial":false,
+      "mcdonalds":false
+    },
+    "subeditor":false,
+    "masterhub":{
+      "availableSubscriptions":[],
+      "activeSubscriptions":[]
+    },
+    "pretrialActive":false,
+    "account":{
+      "displayName":"example",
+      "fullName":"example example",
+      "login":"example",
+      "hostedUser":false,
+      "serviceAvailable":true,
+      "uid":1,
+      "firstName":"example",
+      "now":"2022-01-01T00:00:00+00:00",
+      "nonOwnerFamilyMember":false,
+      "region":1,
+      "passport-phones":[
+        {
+          "phone":"+71234567890"
+        }
+      ],
+      "secondName":"example",
+      "child":false
+    },
+    "plus":{
+      "isTutorialCompleted":false,
+      "hasPlus":false
+    },
+    "hasOptions":[],
+    "userhash":"jkghfkjhgiufghnoushsgkjsdhgkjsd"
+  },
+  "invocationInfo":{
+    "req-id":"1234567890-1234567890",
+    "hostname":"music-stable-back-sas-30.sas.yp-c.yandex.net",
+    "exec-duration-millis":"72"
+  }
+}
+</pre>
+</details>
+
+### Example 1
+```
+import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
+import org.ktilis.yandexmusiclib.Account;
+import org.ktilis.yandexmusiclib.Token;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class Program {
+    public static void main(String[] args) {
+        Token.getTokenWithPassword("login", "pass");
+        try {
+            System.out.println(Account.showInformAccount().get());
+        } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
+### Example 2
+```
+import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
+import org.ktilis.yandexmusiclib.Account;
+import org.ktilis.yandexmusiclib.Token;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class Program {
+    public static void main(String[] args) {
+        Token.setToken("your_token");
+        try {
+            System.out.println(Account.showInformAccount().get());
         } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
             throw new RuntimeException(e);
         }
