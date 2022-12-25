@@ -193,7 +193,7 @@ public class Program {
 }
 ```
 
-## Account.settingsChange(string data)
+## Account.settingsChange(String data)
 **Changes the settings of the account. Send data in json format. Need authorization.**
 
 ### Arguments
@@ -230,7 +230,7 @@ public class Program {
 </pre>
 </details>
 
-### Example
+### Example 1
 ```
 import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
 import org.ktilis.yandexmusiclib.Account;
@@ -243,6 +243,100 @@ public class Program {
         Token.getTokenWithPassword("login", "pass");
         try {
             System.out.println(Account.settingsChange("{\"data\":\"data\"").get());
+        } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
+### Example 2
+```
+import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
+import org.ktilis.yandexmusiclib.Account;
+import org.ktilis.yandexmusiclib.Token;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class Program {
+    public static void main(String[] args) {
+        Token.setToken("your_token");
+        try {
+            System.out.println(Account.settingsChange("{\"data\":\"data\"").get());
+        } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
+## Account.showSettings()
+**Gives you account settings.**
+
+### Returns
+<details><summary>Class org.json.JSONObject</summary>
+<pre>
+{
+  "invocationInfo": {
+    "req-id": "56534645453763473473475",
+    "hostname": "music-stable-back-vla-19.vla.yp-c.yandex.net",
+    "exec-duration-millis": 13
+  },
+  "result": {
+    "uid": 23452346326236,
+    "lastFmScrobblingEnabled": true,
+    "facebookScrobblingEnabled": sdfgsdfg,
+    "shuffleEnabled": sdfgsdgfs,
+    "addNewTrackOnPlaylistTop": asda,
+    "volumePercents": 2312,
+    "userMusicVisibility": "PRIVATE",
+    "userSocialVisibility": "23455",
+    "adsDisabled": sdag,
+    "modified": "3242sdfsd",
+    "rbtDisabled": sadfasdf,
+    "theme": "default",
+    "promosDisabled": asd,
+    "autoPlayRadio": truasdfe,
+    "syncQueueEnabled": trdfsue,
+    "childModEnabled": faadsassdflse
+  }
+}
+</pre>
+</details>
+
+### Example 1
+```
+import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
+import org.ktilis.yandexmusiclib.Account;
+import org.ktilis.yandexmusiclib.Token;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class Program {
+    public static void main(String[] args) {
+        Token.getTokenWithPassword("rub3019", "123rfvbji90");
+        try {
+            System.out.println(Account.showSettings().get());
+        } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
+### Example 2
+```
+import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
+import org.ktilis.yandexmusiclib.Account;
+import org.ktilis.yandexmusiclib.Token;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class Program {
+    public static void main(String[] args) {
+        Token.setToken("your_token");
+        try {
+            System.out.println(Account.showSettings().get());
         } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
             throw new RuntimeException(e);
         }
