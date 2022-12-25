@@ -192,3 +192,60 @@ public class Program {
     }
 }
 ```
+
+## Account.settingsChange(string data)
+**Changes the settings of the account. Send data in json format. Need authorization.**
+
+### Arguments
+* **String data** - Settings data in json
+
+### Returns
+<details><summary>Class org.json.JSONObject</summary>
+<pre>
+{
+  "invocationInfo": {
+    "req-id": "5464576547347834834568",
+    "hostname": "music-stable-back-vla-43.vla.yp-c.yandex.net",
+    "exec-duration-millis": 23
+  },
+  "result": {
+    "uid": 45334573478,
+    "lastFmScrobblingEnabled": ghfhfh,
+    "facebookScrobblingEnabled": sdfgsdgsdg,
+    "shuffleEnabled": sdfgsdfgsdgsdf,
+    "addNewTrackOnPlaylistTop": sdfgsdfer,
+    "volumePercents": 80,
+    "userMusicVisibility": "dfghsdhsgh",
+    "userSocialVisibility": "dfgsdfgsgdf",
+    "adsDisabled": true,
+    "modified": "fsdhdfhdsfghjsdgh",
+    "rbtDisabled": sdfgsdfhgshg,
+    "theme": "black",
+    "promosDisabled": sdfhshd,
+    "autoPlayRadio": sdfgdfsgs,
+    "syncQueueEnabled": sdfgdfgs,
+    "childModEnabled": sdsdfgsdfg
+  }
+}
+</pre>
+</details>
+
+### Example
+```
+import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
+import org.ktilis.yandexmusiclib.Account;
+import org.ktilis.yandexmusiclib.Token;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class Program {
+    public static void main(String[] args) {
+        Token.getTokenWithPassword("login", "pass");
+        try {
+            System.out.println(Account.settingsChange("{\"data\":\"data\"").get());
+        } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
