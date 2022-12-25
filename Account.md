@@ -475,3 +475,80 @@ public class Program {
     }
 }
 ```
+
+## Account.getLikesTrack()
+**"I like" playlist**
+
+
+### Throws
+* IOException
+* InterruptedException
+* ExecutionException
+* NoTokenFoundException
+
+### Returns
+<details><summary>Class org.json.JSONObject</summary>
+<pre>
+{
+  "result":{
+    "library":{
+      "uid":1,
+      "playlistUuid":"",
+      "tracks":[
+        {
+          "albumId":"221336",
+          "id":"32273030",
+          "timestamp":"2022-01-01T01:01:01+00:00"
+        }
+      ],
+      "revision":2
+    }
+  },
+  "invocationInfo":{
+    "req-id":"1234567890-1234567890",
+    "hostname":"music-stable-back-vla-46.vla.yp-c.yandex.net",
+    "exec-duration-millis":"1"
+  }
+}
+</pre>
+</details>
+
+### Example 1
+```
+import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
+import org.ktilis.yandexmusiclib.Account;
+import org.ktilis.yandexmusiclib.Token;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class Program {
+    public static void main(String[] args) {
+        Token.getTokenWithPassword("login", "pass");
+        try {
+            System.out.println(Account.getLikesTrack().get());
+        } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
+### Example 2
+```
+import org.ktilis.yandexmusiclib.exeptions.NoTokenFoundException;
+import org.ktilis.yandexmusiclib.Account;
+import org.ktilis.yandexmusiclib.Token;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+
+public class Program {
+    public static void main(String[] args) {
+        Token.setToken("your_token");
+        try {
+            System.out.println(Account.getLikesTrack().get());
+        } catch (IOException | InterruptedException | ExecutionException | NoTokenFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
